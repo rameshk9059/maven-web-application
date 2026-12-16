@@ -9,6 +9,10 @@ jobs:
     steps:
       - name: checkout source code
         uses: actions/checkout@v6.1.0
+      - name: verify user details
+        run: |
+          "GitHub User: ${{github.actor}}"
+          "GitHub trigger : ${{github.triggering_actor}}"
       - name: checking package versions
         run: |
           java --version
