@@ -1,8 +1,26 @@
 name: ci-pipeline
-on: push
+on: 
+  push:
+    branches:
+      - master
 jobs:
-  test:
+  build:
     runs-on: ubuntu-22.04
     steps:
-      - name: testing sample
-        run: echo "testing pipeline"
+      - name: checkout source code
+        uses: actions/checkout@v6.1.0
+      - name: checking package versions
+        run: |
+          java --version
+          mvn --version
+      - name: java setup
+        uses: actions/setup-java@v6.2.0
+        with:
+          java-version: "17"
+          distribution: temurin
+          cache: maven
+
+
+      - name: maven build
+        run: mvn clean install 
+    
