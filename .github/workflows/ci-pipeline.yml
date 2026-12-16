@@ -1,0 +1,8 @@
+name: ci-pipeline
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: testing sample
+        run: echo "testing pipeline"
